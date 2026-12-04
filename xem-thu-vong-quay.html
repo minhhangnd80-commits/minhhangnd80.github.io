@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vòng quay kiến thức – Bệnh lao phổi</title>
+  <style>html,body{margin:0;min-height:100%;}html{color-scheme:light dark;}body{background:#eff6ff;}@media(prefers-color-scheme:dark){body{background:#191919;}}</style>
+</head>
+<body>
+<div class="vq-tro-choi" lang="vi">
+  <style>
+    .vq-tro-choi, .vq-tro-choi * { box-sizing: border-box; }
+    .vq-tro-choi {
+      --muc: #152139; --phu: #475970; --nen: #eaf4ff; --giay: #fff;
+      --vien: #b8cde3; --nhan: #143c89; --trang: #fff;
+      --cau: #257de0; --thuong: #e76624; --chu-o: #020a16;
+      --xong: #dce6f0; --chu-xong: #344862; --dung: #e1f7e9; --muc-dung: #145332;
+      --sai: #fff0ef; --muc-sai: #8e2423;
+      --me: clamp(10px, 2.15vw, 22px); --khe: clamp(8px, 1.55vw, 16px);
+      position: relative; isolation: isolate;
+      width: 100%; max-width: 1160px; margin: 0 auto; padding: var(--me);
+      color: var(--muc); text-align: left;
+      font: 500 clamp(13px, 1.65vw, 19px)/1.35 system-ui, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 10% 0%, var(--giay) 0%, var(--nen) 67%);
+      border: 1px solid var(--vien); border-radius: clamp(12px, 2vw, 22px);
+      color-scheme: light; overflow-wrap: anywhere;
+    }
+    .vq-tro-choi h1, .vq-tro-choi h2, .vq-tro-choi p { margin: 0; }
+    .vq-tro-choi [hidden] { display: none !important; }
+    .vq-tro-choi .vq-top {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+      gap: var(--khe); margin-bottom: var(--khe);
+    }
+    .vq-tro-choi .vq-kicker {
+      color: var(--nhan); font-size: .72em; font-weight: 800; letter-spacing: .09em;
+    }
+    .vq-tro-choi h1 { font-size: clamp(21px, 3.85vw, 45px); line-height: 1.12; }
+    .vq-tro-choi .vq-score {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, .8vw, 9px);
+      width: clamp(176px, 38vw, 420px); list-style: none; padding: 0; margin: 0;
+    }
+    .vq-tro-choi .vq-score li {
+      position: relative; display: grid; gap: 1px; justify-items: center; padding: .25em .2em;
+      text-align: center; color: var(--muc); background: var(--giay);
+      border: 1px solid var(--vien); border-radius: 9px;
+    }
+    .vq-tro-choi .vq-score li[aria-current="true"] { border-color: var(--nhan); box-shadow: inset 0 0 0 1px var(--nhan); }
+    .vq-tro-choi .vq-score li[data-thang] { border: 2px solid var(--muc-dung); background: var(--dung); }
+    .vq-tro-choi .vq-score span { font-size: .8em; font-weight: 750; white-space: nowrap; }
+    .vq-tro-choi .vq-score strong { font-size: 1.35em; line-height: 1; }
+    .vq-tro-choi .vq-score .vq-gain {
+      position: absolute; z-index: 3; left: 50%; top: calc(100% - 8px); pointer-events: none;
+      padding: 1px 6px; border: 1px solid var(--muc-dung); border-radius: 100px;
+      background: var(--dung); color: var(--muc-dung); font-size: .72em;
+      animation: vq-gain-up .9s ease-out both;
+    }
+    .vq-tro-choi .vq-result[data-feedback] { border-radius: 6px; font-weight: 750; }
+    .vq-tro-choi .vq-result[data-feedback="right"] { color: var(--muc-dung); background: var(--dung); }
+    .vq-tro-choi .vq-result[data-feedback="wrong"] { color: var(--muc-sai); background: var(--sai); }
+    @media (prefers-reduced-motion: no-preference) {
+      .vq-tro-choi .vq-score li:has(.vq-gain) strong { animation: vq-score-pop .43s ease-out; }
+      .vq-tro-choi [data-feedback="right"] { animation: vq-feedback-right .55s ease-out; }
+      .vq-tro-choi [data-feedback="wrong"] { animation: vq-feedback-wrong .38s ease-out; }
+    }
+    @keyframes vq-score-pop { 40% { transform: scale(1.28); } }
+    @keyframes vq-feedback-right { 0% { opacity: .55; } 35% { box-shadow: 0 0 0 2px var(--muc-dung); } }
+    @keyframes vq-feedback-wrong {
+      25% { transform: translateX(3px); }
+      50% { transform: translateX(-3px); }
+      75% { transform: translateX(2px); }
+    }
+    @keyframes vq-gain-up {
+      0% { opacity: 0; transform: translate(-50%, 5px) scale(.85); }
+      25%, 70% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -12px) scale(1.05); }
+    }
+    @media (prefers-reduced-motion: reduce) { .vq-tro-choi .vq-score .vq-gain { display: none; } }
+    .vq-tro-choi .vq-main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: var(--khe); }
+    .vq-tro-choi .vq-wheel-box { display: grid; justify-items: center; gap: .38em; }
+    .vq-tro-choi .vq-wheel {
+      position: relative; width: min(100%, 445px, max(140px, calc(100vh - 169px))); aspect-ratio: 1;
+      isolation: isolate; margin: 0 auto; overflow: hidden;
+    }
+    .vq-tro-choi .vq-wheel svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .vq-tro-choi [data-disc] { width: 100%; height: 100%; transform-origin: center; }
+    .vq-tro-choi .vq-ring { fill: var(--giay); stroke: var(--muc); stroke-width: 3; }
+    .vq-tro-choi .vq-slice path { fill: var(--cau); stroke: var(--giay); stroke-width: 2.5; }
+    .vq-tro-choi .vq-slice[data-type="thuong"] path { fill: var(--thuong); }
+    .vq-tro-choi .vq-slice[data-used] path { fill: var(--xong); }
+    .vq-tro-choi .vq-slice[data-selected] path { stroke: var(--muc); stroke-width: 3; }
+    .vq-tro-choi .vq-slice text { fill: var(--chu-o); font-size: 18px; font-weight: 850; }
+    .vq-tro-choi .vq-slice[data-used] text { fill: var(--chu-xong); }
+    .vq-tro-choi .vq-pointer { position: absolute; inset: 0; pointer-events: none; }
+    .vq-tro-choi .vq-pointer path { fill: var(--muc); stroke: var(--giay); stroke-width: 3; }
+    .vq-tro-choi .vq-hub { fill: var(--nhan); stroke: var(--giay); stroke-width: 4; }
+    .vq-tro-choi .vq-hub-star { fill: var(--trang); }
+    .vq-tro-choi .vq-pointer path { transform-box: view-box; transform-origin: 200px 6px; }
+    .vq-tro-choi .vq-confetti { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; pointer-events: none; }
+    .vq-tro-choi .vq-confetti i {
+      position: absolute; top: -11px; left: var(--vq-x); width: 7px; height: 100%;
+      animation: vq-confetti-fall var(--vq-time) var(--vq-delay) ease-in both;
+    }
+    .vq-tro-choi .vq-confetti i::before {
+      content: ''; display: block; width: 7px; height: 11px; border-radius: 2px; background: var(--vq-color);
+      animation: vq-confetti-spin var(--vq-time) var(--vq-delay) linear both;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .vq-tro-choi[data-state="spinning"] .vq-pointer path { animation: vq-pointer-tick .14s ease-in-out infinite alternate; }
+      .vq-tro-choi:is([data-state="question"], [data-state="bonus"]) .vq-pointer path { animation: vq-pointer-land .44s ease-out; }
+      .vq-tro-choi .vq-slice[data-selected] path { animation: vq-slot-land .65s ease-out; }
+      .vq-tro-choi :is([data-screen="question"], [data-screen="bonus"], [data-screen="done"]):not([hidden]) { animation: vq-panel-in .32s ease-out; }
+      .vq-tro-choi .vq-options li[data-answer-key] { animation: vq-answer-in .46s ease-out; }
+    }
+    @media (prefers-reduced-motion: reduce), (forced-colors: active) { .vq-tro-choi .vq-confetti { display: none; } }
+    @keyframes vq-pointer-tick { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    @keyframes vq-pointer-land { 0% { transform: rotate(8deg); } 40% { transform: rotate(-6deg); } 70% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+    @keyframes vq-slot-land { 35% { stroke-width: 7; } }
+    @keyframes vq-panel-in { from { opacity: .38; } to { opacity: 1; } }
+    @keyframes vq-answer-in { from { box-shadow: inset 0 0 0 2px var(--muc-dung); } to { box-shadow: inset 0 0 0 0 transparent; } }
+    @keyframes vq-confetti-fall {
+      0% { opacity: 0; transform: translate(0, 0); }
+      13% { opacity: .88; }
+      80% { opacity: .88; }
+      100% { opacity: 0; transform: translate(var(--vq-wind), calc(100% + 12px)); }
+    }
+    @keyframes vq-confetti-spin { to { transform: rotate(var(--vq-turn)); } }
+    .vq-tro-choi .vq-key {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2em 1em;
+      color: var(--phu); font-size: .83em; font-weight: 650;
+    }
+    .vq-tro-choi .vq-key span { display: inline-flex; align-items: center; gap: .38em; }
+    .vq-tro-choi .vq-key i { width: .64em; height: .64em; border-radius: 50%; background: var(--cau); }
+    .vq-tro-choi .vq-key .vq-bonus-dot { background: var(--thuong); }
+    .vq-tro-choi .vq-panel {
+      min-width: 0; min-height: min(45vh, 300px); padding: clamp(8px, 1.6vw, 18px);
+      border-radius: 14px; border: 1px solid var(--vien); background: var(--giay);
+    }
+    .vq-tro-choi .vq-bar {
+      display: flex; align-items: baseline; justify-content: space-between; gap: .25em .65em;
+      flex-wrap: wrap; color: var(--phu); font-size: .85em; font-weight: 700;
+      padding-bottom: .35em; border-bottom: 1px solid var(--vien);
+    }
+    .vq-tro-choi [data-turn] { color: var(--nhan); }
+    .vq-tro-choi .vq-play { padding-top: .43em; }
+    .vq-tro-choi .vq-tag { font-size: .74em; color: var(--nhan); font-weight: 800; letter-spacing: .065em; }
+    .vq-tro-choi h2 { font-size: 1.17em; line-height: 1.26; margin: .12em 0 .38em; }
+    .vq-tro-choi .vq-help, .vq-tro-choi .vq-result { color: var(--phu); }
+    .vq-tro-choi .vq-result { margin: .3em 0 .5em; }
+    .vq-tro-choi .vq-question {
+      max-height: max(72px, calc(100vh - 199px)); overflow: auto; overscroll-behavior: contain;
+      scrollbar-gutter: stable; padding: 3px 4px 3px 3px; margin-left: -3px;
+    }
+    .vq-tro-choi .vq-question:focus-visible { outline-offset: -2px; }
+    .vq-tro-choi .vq-options { list-style: none; padding: 0; margin: 0; display: grid; gap: .22em; }
+    .vq-tro-choi .vq-scroll-hint { color: var(--phu); font-size: .73em; display: none; }
+    .vq-tro-choi .vq-options li {
+      background: var(--nen); border: 1px solid transparent; border-radius: 7px;
+      padding: .19em .42em; font-size: .92em; display: flex; gap: .4em;
+    }
+    .vq-tro-choi .vq-options li b { flex: none; white-space: nowrap; }
+    .vq-tro-choi .vq-options li[data-answer-key] { border-color: var(--muc-dung); background: var(--dung); color: var(--muc-dung); font-weight: 750; }
+    .vq-tro-choi .vq-actions, .vq-tro-choi .vq-footer { display: flex; align-items: center; flex-wrap: wrap; gap: .3em .5em; margin-top: .52em; }
+    .vq-tro-choi .vq-footer { justify-content: space-between; }
+    .vq-tro-choi button {
+      min-height: 32px; border: 1px solid var(--vien); border-radius: 8px; padding: .26em .67em;
+      color: var(--muc); background: var(--nen); font: inherit; font-size: .9em; font-weight: 750; cursor: pointer;
+    }
+    .vq-tro-choi button.vq-primary { color: var(--trang); background: var(--nhan); border-color: var(--nhan); }
+    .vq-tro-choi button.vq-quiet { background: var(--giay); color: var(--nhan); font-size: .79em; min-height: 27px; }
+    .vq-tro-choi button:hover:not(:disabled) { text-decoration: underline; }
+    .vq-tro-choi button:disabled { cursor: default; opacity: .56; }
+    .vq-tro-choi :focus-visible { outline: 2px solid var(--nhan); outline-offset: 2px; }
+    .vq-tro-choi dialog {
+      max-width: min(350px, calc(100% - 24px)); padding: 1em; color: var(--muc);
+      background: var(--giay); border: 1px solid var(--vien); border-radius: 14px;
+    }
+    .vq-tro-choi dialog::backdrop { background: rgba(10, 24, 48, .62); }
+    .vq-tro-choi .vq-sr {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+      clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+    }
+    @media (max-width: 480px) and (orientation: portrait) {
+      .vq-tro-choi .vq-top, .vq-tro-choi .vq-main { grid-template-columns: minmax(0, 1fr); }
+      .vq-tro-choi .vq-score { width: 100%; }
+      .vq-tro-choi .vq-wheel { width: min(100%, 300px, max(150px, 54vh)); }
+      .vq-tro-choi .vq-panel { min-height: 0; }
+      .vq-tro-choi .vq-question { max-height: none; }
+    }
+    @media (max-width: 480px) and (max-height: 740px) and (orientation: portrait) {
+      .vq-tro-choi {
+        --me: 8px; --khe: 6px;
+        --co-vong: min(245px, max(112px, calc(100vh - 340px)));
+        --cho-noi-dung: 283px;
+      }
+      .vq-tro-choi .vq-wheel { width: min(100%, var(--co-vong)); }
+      .vq-tro-choi .vq-panel { padding: 7px 8px; }
+      .vq-tro-choi .vq-question { max-height: max(50px, calc(100vh - var(--co-vong) - var(--cho-noi-dung))); scrollbar-width: thin; }
+      .vq-tro-choi .vq-scroll-hint { display: block; }
+    }
+    @media (max-width: 480px) and (max-height: 500px) and (orientation: portrait) {
+      .vq-tro-choi { --co-vong: min(126px, max(85px, calc(100vh - 350px))); }
+      .vq-tro-choi [data-screen="ready"] .vq-help:not([data-fallback]) { display: none; }
+    }
+    @media (max-height: 440px) and (orientation: landscape) {
+      .vq-tro-choi { --me: 8px; --khe: 7px; font-size: clamp(12px, 1.65vw, 16px); }
+      .vq-tro-choi h1 { font-size: clamp(17px, 3.85vw, 30px); }
+      .vq-tro-choi .vq-wheel { width: min(100%, max(132px, calc(100vh - 130px))); }
+      .vq-tro-choi .vq-panel { padding: 7px 8px; }
+      .vq-tro-choi .vq-question { max-height: max(55px, calc(100vh - 236px)); scrollbar-width: thin; }
+      .vq-tro-choi .vq-scroll-hint { display: block; }
+      .vq-tro-choi .vq-questions-controls button { min-height: 28px; }
+      .vq-tro-choi .vq-score strong { font-size: 1.2em; }
+    }
+    @media (max-height: 300px) and (orientation: landscape) {
+      .vq-tro-choi [data-screen="ready"] .vq-help:not([data-fallback]) { display: none; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .vq-tro-choi {
+        --muc: #f1f5fc; --phu: #c5d0e0; --nen: #222c3b; --giay: #191919;
+        --vien: #52647f; --nhan: #a6caff; --trang: #0c1730;
+        --cau: #338ced; --xong: #394558; --chu-xong: #f1f5fc;
+        --dung: #203c2c; --muc-dung: #c0f2cc; --sai: #45282d; --muc-sai: #ffc5c4; color-scheme: dark;
+      }
+    }
+    @media (forced-colors: active) {
+      .vq-tro-choi .vq-slice path, .vq-tro-choi .vq-ring { fill: Canvas; stroke: CanvasText; }
+      .vq-tro-choi .vq-slice[data-selected] path, .vq-tro-choi .vq-pointer path { fill: Highlight; stroke: CanvasText; }
+      .vq-tro-choi .vq-slice[data-selected] text { fill: HighlightText; }
+      .vq-tro-choi .vq-score li[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+  </style>
+
+  <header class="vq-top">
+    <div>
+      <p class="vq-kicker">TRÒ CHƠI ÔN TẬP · LỚP 8</p>
+      <h1>Vòng quay kiến thức</h1>
+      <p class="vq-help">Chủ đề: Bệnh lao phổi</p>
+    </div>
+    <section aria-label="Bảng điểm, tính theo điểm">
+      <ol class="vq-score" data-scores>
+        <li aria-current="true"><span>Tổ 1</span><strong>0</strong></li>
+        <li><span>Tổ 2</span><strong>0</strong></li>
+        <li><span>Tổ 3</span><strong>0</strong></li>
+        <li><span>Tổ 4</span><strong>0</strong></li>
+      </ol>
+    </section>
+  </header>
+
+  <div class="vq-main">
+    <div class="vq-wheel-box" aria-label="Vòng quay gồm 10 câu hỏi và 2 ô thưởng">
+      <div class="vq-wheel" aria-hidden="true">
+        <div data-disc>
+          <svg viewBox="0 0 400 400" focusable="false">
+            <circle class="vq-ring" cx="200" cy="200" r="192" />
+            <g data-slices></g>
+          </svg>
+        </div>
+        <svg class="vq-pointer" viewBox="0 0 400 400" focusable="false">
+          <path d="M183 5 H217 L200 41 Z" />
+          <circle class="vq-hub" cx="200" cy="200" r="25" />
+          <polygon class="vq-hub-star" points="200,185 204,195 215,195 206,202 209,213 200,207 191,213 194,202 185,195 196,195" />
+        </svg>
+      </div>
+      <div class="vq-key"><span><i aria-hidden="true"></i>10 câu hỏi</span><span><i class="vq-bonus-dot" aria-hidden="true"></i>2 ô thưởng</span></div>
+    </div>
+
+    <section class="vq-panel" aria-label="Điều khiển trò chơi">
+      <div class="vq-bar"><span data-turn>Lượt của Tổ 1</span><span data-count>Đã quay: 0/12</span></div>
+      <div class="vq-play" data-screen="ready">
+        <p class="vq-tag">LUẬT CHƠI</p>
+        <h2>Đến lượt thì quay!</h2>
+        <p class="vq-help">Trả lời đúng được 1 điểm. Ô thưởng cộng điểm ngay. Mỗi ô chỉ được quay trúng một lần.</p>
+        <p class="vq-result" data-last hidden></p>
+        <div class="vq-actions"><button class="vq-primary" type="button" data-spin disabled>Quay vòng</button></div>
+        <p class="vq-help" data-fallback>Nếu nút không hoạt động, hãy mở bản trò chơi qua liên kết web.</p>
+      </div>
+      <div class="vq-play" data-screen="spinning" hidden>
+        <h2>Đang quay…</h2>
+        <p class="vq-help">Chờ vòng quay dừng ở mũi tên nhé!</p>
+      </div>
+      <div class="vq-play" data-screen="question" hidden>
+        <div class="vq-question" role="region" aria-label="Câu hỏi và các lựa chọn" tabindex="0" data-question-box>
+          <p class="vq-tag" data-question-tag></p>
+          <h2 data-question></h2>
+          <ol class="vq-options" data-options></ol>
+        </div>
+        <p class="vq-scroll-hint">Cuộn trong khung để xem đủ đáp án.</p>
+        <div class="vq-actions vq-questions-controls">
+          <button type="button" class="vq-primary" data-reveal>Hiện đáp án</button>
+          <button type="button" class="vq-primary" data-correct hidden>Đúng · +1 điểm</button>
+          <button type="button" data-wrong hidden>Sai hoặc bỏ qua · 0</button>
+        </div>
+      </div>
+      <div class="vq-play" data-screen="bonus" hidden>
+        <p class="vq-tag">Ô THƯỞNG</p>
+        <h2 data-bonus-title></h2>
+        <p class="vq-result" data-bonus-result></p>
+        <div class="vq-actions"><button class="vq-primary" type="button" data-next>Lượt tiếp theo</button></div>
+      </div>
+      <div class="vq-play" data-screen="done" hidden>
+        <p class="vq-tag">KẾT QUẢ CHUNG CUỘC</p>
+        <h2 tabindex="-1" data-winner></h2>
+        <p class="vq-result" data-winning-score></p>
+        <p class="vq-result" data-final-feedback hidden></p>
+      </div>
+      <div class="vq-footer" data-footer hidden>
+        <button type="button" class="vq-quiet" data-reset>Chơi lại</button>
+        <button type="button" class="vq-quiet" data-finish>Chốt điểm sớm</button>
+      </div>
+    </section>
+  </div>
+  <div class="vq-confetti" data-confetti aria-hidden="true"></div>
+  <p class="vq-sr" role="status" data-live></p>
+  <dialog aria-label="Xác nhận thao tác" data-confirm>
+    <h2 data-confirm-title></h2>
+    <p class="vq-help" data-confirm-text></p>
+    <div class="vq-actions">
+      <button type="button" data-cancel>Hủy</button>
+      <button type="button" class="vq-primary" data-confirm-action></button>
+    </div>
+  </dialog>
+
+  <script>
+  (() => {
+    'use strict';
+    const container = document.currentScript?.closest('.vq-tro-choi');
+    if (!(container instanceof HTMLElement) || container.dataset.ready) return;
+    const root = container;
+    /** @param {string} name */
+    const $ = (name) => {
+      const el = root.querySelector(`[data-${name}]`);
+      if (!(el instanceof HTMLElement)) throw new Error(`Thiếu phần tử: ${name}`);
+      return el;
+    };
+    const spinButton = root.querySelector('button[data-spin]');
+    const resetButton = root.querySelector('button[data-reset]');
+    const dialog = root.querySelector('dialog[data-confirm]');
+    const sliceGroup = root.querySelector('[data-slices]');
+    if (!spinButton || !resetButton || !dialog || !sliceGroup) return;
+    const controls = {
+      spin: /** @type {HTMLButtonElement} */ (spinButton),
+      reset: /** @type {HTMLButtonElement} */ (resetButton),
+      dialog: /** @type {HTMLDialogElement} */ (dialog)
+    };
+    const teams = ['Tổ 1', 'Tổ 2', 'Tổ 3', 'Tổ 4'];
+    const letters = ['A', 'B', 'C', 'D'];
+    /** @typedef {{ type: 'cau', label: string, prompt: string, options: string[], correct: string }} QuestionSlot */
+    /** @typedef {{ type: 'thuong', label: string, title: string, points: number }} BonusSlot */
+    /** @typedef {'ready' | 'spinning' | 'question' | 'bonus' | 'done'} Phase */
+
+    // Câu hỏi và đáp án từ tệp Word. Đáp án được ghi bằng chữ cái A, B, C hoặc D.
+    /** @type {[string, string[], string][]} */
+    const questions = [
+      ['Bệnh lao phổi do tác nhân nào gây ra?', [
+        'Vi khuẩn lao', 'Nấm gây bệnh ngoài da', 'Thiếu vitamin', 'Dị ứng thời tiết'
+      ], 'A'],
+      ['Lao phổi đang lây bệnh thường truyền từ người sang người chủ yếu qua đường nào?', [
+        'Qua việc bắt tay', 'Qua không khí khi người bệnh ho hoặc hắt hơi', 'Qua muỗi đốt', 'Qua việc dùng chung sách vở'
+      ], 'B'],
+      ['Hành động nào sau đây thông thường không phải là đường lây truyền bệnh lao phổi?', [
+        'Hít phải không khí có vi khuẩn lao', 'Ở lâu trong phòng kín với người đang mắc lao phổi lây bệnh',
+        'Bắt tay với người mắc lao', 'Hít phải các hạt chứa vi khuẩn phát tán vào không khí'
+      ], 'C'],
+      ['Người nhiễm lao tiềm ẩn thường có đặc điểm nào?', [
+        'Luôn ho ra máu', 'Không có triệu chứng và không lây bệnh cho người khác',
+        'Chắc chắn bị khó thở nặng', 'Luôn cần nhập viện cấp cứu'
+      ], 'B'],
+      ['Dấu hiệu nào nên được chú ý và trao đổi với người lớn hoặc nhân viên y tế?', [
+        'Ho kéo dài từ 2 tuần trở lên', 'Hắt hơi một lần', 'Đói trước bữa ăn', 'Đau chân sau khi chạy'
+      ], 'A'],
+      ['Nếu một bạn bị ho kéo dài, cách xử lý phù hợp là gì?', [
+        'Tự mua thuốc uống theo lời mách', 'Giấu mọi người vì sợ bị trêu',
+        'Báo cho người lớn và đi khám tại cơ sở y tế', 'Tự kết luận mình mắc bệnh lao'
+      ], 'C'],
+      ['Việc chẩn đoán bệnh lao nên được thực hiện như thế nào?', [
+        'Chỉ dựa vào việc nhìn sắc mặt', 'Do nhân viên y tế đánh giá, có thể chỉ định xét nghiệm phù hợp',
+        'Dựa vào lời đoán của bạn bè', 'Chỉ cần đo chiều cao'
+      ], 'B'],
+      ['Người đang điều trị lao nên làm gì với thuốc?', [
+        'Ngừng thuốc ngay khi thấy khỏe hơn', 'Chia thuốc cho bạn bè có triệu chứng giống mình',
+        'Uống thuốc đúng hướng dẫn và không tự ý ngừng', 'Chỉ uống thuốc vào những ngày bị ho'
+      ], 'C'],
+      ['Biện pháp nào góp phần phòng bệnh lao?', [
+        'Giữ phòng ở thông thoáng', 'Che miệng khi ho hoặc hắt hơi',
+        'Tiêm vắc-xin BCG theo tư vấn và chương trình y tế', 'Cả A, B và C'
+      ], 'D'],
+      ['Cách ứng xử nào phù hợp với người mắc bệnh lao?', [
+        'Xa lánh và trêu chọc họ', 'Tôn trọng, cảm thông và khuyến khích họ làm theo hướng dẫn điều trị',
+        'Tự ý công khai thông tin sức khỏe của họ', 'Cho rằng bệnh không thể điều trị'
+      ], 'B']
+    ];
+
+    // Có thể chỉnh tên và số điểm của hai ô thưởng tại đây.
+    const bonuses = [
+      { title: 'Điểm may mắn', points: 1 },
+      { title: 'Thưởng đặc biệt', points: 2 }
+    ];
+    /** @type {QuestionSlot[]} */
+    const questionSlots = questions.map(([prompt, options, correct], i) => ({
+      type: 'cau', label: `Câu ${i + 1}`, prompt, options, correct
+    }));
+    /** @type {BonusSlot[]} */
+    const bonusSlots = bonuses.map(({ title, points }) => ({
+      type: 'thuong', label: `+${points} điểm`, title, points
+    }));
+    const slots = [...questionSlots.slice(0, 5), bonusSlots[0], ...questionSlots.slice(5), bonusSlots[1]];
+    const step = 360 / slots.length;
+    const screens = Array.from(root.querySelectorAll('[data-screen]'));
+    const scoreCards = Array.from($('scores').children);
+    const disc = $('disc');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const effects = $('confetti');
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) clearEffects();
+    });
+    const randomWord = new Uint32Array(1);
+    const used = new Set();
+    let confettiCleanup = 0;
+    let scores = [0, 0, 0, 0];
+    let team = 0, selected = -1, rotation = 0;
+    /** @type {Phase} */
+    let phase = 'ready';
+    let revealed = false, pendingAction = '';
+    /** @type {'right' | 'wrong' | ''} */
+    let lastFeedback = '';
+    let lastResult = '';
+
+    /** @param {number} angle @param {number} radius */
+    const point = (angle, radius) => {
+      const rad = angle * Math.PI / 180;
+      return `${(200 + radius * Math.sin(rad)).toFixed(3)} ${(200 - radius * Math.cos(rad)).toFixed(3)}`;
+    };
+    /** @param {string} tag @param {Record<string, string>} attrs */
+    function svg(tag, attrs) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs).forEach(([name, value]) => node.setAttribute(name, value));
+      return node;
+    }
+    const slices = slots.map((slot, index) => {
+      const angle = index * step;
+      const item = svg('g', { class: 'vq-slice', 'data-type': slot.type });
+      const wedge = svg('path', {
+        d: `M 200 200 L ${point(angle - step / 2, 185)} A 185 185 0 0 1 ${point(angle + step / 2, 185)} Z`
+      });
+      const label = svg('text', { x: '200', y: '58', 'text-anchor': 'middle', transform: `rotate(${angle} 200 200)` });
+      label.textContent = slot.label;
+      item.append(wedge, label);
+      sliceGroup.append(item);
+      return item;
+    });
+
+    /** @param {number} size */
+    function uniformIndex(size) {
+      if (size === 1) return 0;
+      // Chỉ lấy các giá trị trong một khoảng chia hết cho số ô còn lại, tránh lệch xác suất.
+      const range = 2 ** 32;
+      const limit = range - range % size;
+      do {
+        window.crypto.getRandomValues(randomWord);
+      } while (randomWord[0] >= limit);
+      return randomWord[0] % size;
+    }
+
+    function clearConfetti() {
+      window.clearTimeout(confettiCleanup);
+      effects.replaceChildren();
+    }
+
+    function clearEffects() {
+      clearConfetti();
+      scoreCards.forEach((card) => card.querySelector('.vq-gain')?.remove());
+    }
+
+    /** @param {number} count */
+    function celebrate(count) {
+      if (reducedMotion.matches || window.matchMedia('(forced-colors: active)').matches) return;
+      const colors = ['var(--cau)', 'var(--thuong)', 'var(--nhan)', 'var(--muc-dung)'];
+      const pieces = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('i');
+        piece.style.setProperty('--vq-x', `${3 + (i * 37) % 94}%`);
+        piece.style.setProperty('--vq-wind', `${(i * 17) % 91 - 45}px`);
+        piece.style.setProperty('--vq-turn', `${i % 2 ? 420 : -330}deg`);
+        piece.style.setProperty('--vq-color', colors[i % colors.length]);
+        piece.style.setProperty('--vq-delay', `${(i * 31) % 270}ms`);
+        piece.style.setProperty('--vq-time', `${790 + (i * 49) % 480}ms`);
+        pieces.append(piece);
+      }
+      clearConfetti();
+      effects.append(pieces);
+      confettiCleanup = window.setTimeout(clearConfetti, 1600);
+    }
+
+    /** @param {number} index @param {number} points */
+    function animatePoints(index, points) {
+      if (reducedMotion.matches) return;
+      const card = scoreCards[index];
+      card.querySelector('.vq-gain')?.remove();
+      const gain = document.createElement('span');
+      gain.className = 'vq-gain';
+      gain.setAttribute('aria-hidden', 'true');
+      gain.textContent = `+${points} điểm`;
+      card.append(gain);
+      window.setTimeout(() => gain.remove(), 930);
+    }
+
+    /** @param {Phase} value */
+    function setPhase(value) {
+      clearConfetti();
+      phase = value;
+      root.setAttribute('data-state', value);
+      screens.forEach((screen) => { screen.toggleAttribute('hidden', screen.getAttribute('data-screen') !== phase); });
+      controls.spin.disabled = phase !== 'ready';
+      controls.reset.disabled = phase === 'spinning';
+      $('finish').hidden = phase !== 'ready' || used.size === 0;
+    }
+    function updateBoard() {
+      $('turn').textContent = phase === 'done' ? 'Đã kết thúc' : `Lượt của ${teams[team]}`;
+      $('count').textContent = `Đã quay: ${used.size}/${slots.length}`;
+      const best = Math.max(...scores);
+      scoreCards.forEach((card, i) => {
+        const score = card.querySelector('strong');
+        if (score) score.textContent = String(scores[i]);
+        card.toggleAttribute('data-thang', phase === 'done' && scores[i] === best);
+        if (phase !== 'done' && i === team) card.setAttribute('aria-current', 'true');
+        else card.removeAttribute('aria-current');
+      });
+      slices.forEach((slice, i) => {
+        const active = i === selected && (phase === 'question' || phase === 'bonus');
+        slice.toggleAttribute('data-used', used.has(i) && !active);
+        slice.toggleAttribute('data-selected', active);
+      });
+    }
+    /** @param {string} text */
+    function say(text) { $('live').textContent = text; }
+
+    /** @param {QuestionSlot} slot */
+    function showQuestion(slot) {
+      revealed = false;
+      $('question-tag').textContent = `${slot.label.toUpperCase()} · ${teams[team]}`;
+      $('question').textContent = slot.prompt;
+      $('options').replaceChildren(...slot.options.map((option, i) => {
+        const li = document.createElement('li');
+        const letter = document.createElement('b');
+        const text = document.createElement('span');
+        letter.textContent = `${letters[i]}.`;
+        text.textContent = option;
+        li.append(letter, text);
+        return li;
+      }));
+      $('reveal').hidden = false;
+      $('correct').hidden = true;
+      $('wrong').hidden = true;
+      setPhase('question');
+      updateBoard();
+      $('question-box').scrollTop = 0;
+      $('question-box').focus();
+      say(`${teams[team]} quay trúng ${slot.label}. Tổ trả lời, rồi người dẫn trò bấm Hiện đáp án.`);
+    }
+    function revealAnswer() {
+      if (phase !== 'question' || revealed) return;
+      const slot = slots[selected];
+      if (slot?.type !== 'cau') return;
+      const index = letters.indexOf(slot.correct);
+      const choice = $('options').children[index];
+      if (!choice) return;
+      revealed = true;
+      choice.setAttribute('data-answer-key', '');
+      const marker = document.createElement('span');
+      marker.setAttribute('aria-hidden', 'true');
+      marker.textContent = '✓';
+      choice.prepend(marker);
+      $('reveal').hidden = true;
+      $('correct').hidden = false;
+      $('wrong').hidden = false;
+      // Chỉ cuộn khung câu hỏi, giữ nút chấm điểm và bảng điểm trên màn hình.
+      const box = $('question-box');
+      const y = choice.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom + 4;
+      if (y > 0) box.scrollTop += y;
+      $('correct').focus({ preventScroll: true });
+      say(`Đáp án đúng: ${slot.correct}. ${slot.options[index]}`);
+    }
+
+    async function spin() {
+      if (phase !== 'ready') return;
+      const remaining = slots.map((_, i) => i).filter((i) => !used.has(i));
+      if (!remaining.length) return;
+      const index = remaining[uniformIndex(remaining.length)];
+      const target = (360 - index * step) % 360;
+      const delta = (target - rotation + 360) % 360;
+      setPhase('spinning');
+      say(`${teams[team]} đang quay.`);
+      if (!reducedMotion.matches && typeof disc.animate === 'function') {
+        const motion = disc.animate([
+          { transform: `rotate(${rotation}deg)` },
+          { transform: `rotate(${rotation + 1440 + delta}deg)` }
+        ], { duration: 3050, easing: 'cubic-bezier(.25,.12,.22,1)', fill: 'forwards' });
+        const respectMotion = () => { if (reducedMotion.matches) motion.cancel(); };
+        reducedMotion.addEventListener('change', respectMotion);
+        try { await motion.finished; } catch (_) { /* Vẫn hiển thị kết quả nếu hiệu ứng bị hủy. */ }
+        reducedMotion.removeEventListener('change', respectMotion);
+        disc.style.transform = `rotate(${target}deg)`;
+        motion.cancel();
+      } else {
+        disc.style.transform = `rotate(${target}deg)`;
+      }
+      rotation = target;
+      selected = index;
+      used.add(index);
+      const slot = slots[index];
+      if (slot.type === 'cau') {
+        showQuestion(slot);
+      } else {
+        scores[team] += slot.points;
+        lastFeedback = '';
+        lastResult = `${teams[team]} nhận ${slot.points} điểm thưởng.`;
+        $('bonus-title').textContent = `${slot.title}!`;
+        $('bonus-result').textContent = lastResult;
+        $('next').textContent = used.size === slots.length ? 'Xem kết quả' : 'Lượt tiếp theo';
+        setPhase('bonus');
+        updateBoard();
+        animatePoints(team, slot.points);
+        celebrate(16);
+        $('next').focus();
+        say(lastResult);
+      }
+    }
+
+    /** @param {HTMLElement} element */
+    function showFeedback(element) {
+      element.textContent = lastResult;
+      if (lastFeedback) element.dataset.feedback = lastFeedback;
+      else delete element.dataset.feedback;
+    }
+
+    function advance() {
+      if (used.size === slots.length) {
+        finish();
+        return;
+      }
+      team = (team + 1) % teams.length;
+      showFeedback($('last'));
+      $('last').hidden = !lastResult;
+      setPhase('ready');
+      updateBoard();
+      $('spin').focus();
+      say(`${lastResult} Lượt của ${teams[team]}.`);
+    }
+    /** @param {0 | 1} points */
+    function grade(points) {
+      if (phase !== 'question' || !revealed) return;
+      const scoredTeam = team;
+      scores[scoredTeam] += points;
+      lastFeedback = points ? 'right' : 'wrong';
+      lastResult = points ? `✓ ${teams[scoredTeam]}: Đúng · +1 điểm` : `✕ ${teams[scoredTeam]}: Sai/bỏ qua · 0 điểm`;
+      advance();
+      if (points) {
+        animatePoints(scoredTeam, points);
+        if (used.size < slots.length) celebrate(10);
+      }
+    }
+    function finish() {
+      setPhase('done');
+      updateBoard();
+      const best = Math.max(...scores);
+      const winners = teams.filter((_, i) => scores[i] === best);
+      const names = winners.length > 1 ? `${winners.slice(0, -1).join(', ')} và ${winners[winners.length - 1]}` : winners[0];
+      $('winner').textContent = winners.length === 1 ? `${names} chiến thắng!` : `Đồng hạng nhất: ${names}`;
+      $('winning-score').textContent = `Điểm cao nhất: ${best} điểm.`;
+      const finalFeedback = $('final-feedback');
+      showFeedback(finalFeedback);
+      finalFeedback.hidden = used.size !== slots.length || !lastFeedback;
+      if (best > 0) celebrate(32);
+      $('winner').focus();
+      say(`${lastResult} ${$('winner').textContent} ${$('winning-score').textContent}`.trim());
+    }
+    function reset() {
+      used.clear();
+      scores = [0, 0, 0, 0];
+      team = 0;
+      selected = -1;
+      rotation = 0;
+      lastFeedback = '';
+      lastResult = '';
+      clearEffects();
+      $('last').hidden = true;
+      disc.style.transform = 'rotate(0deg)';
+      setPhase('ready');
+      updateBoard();
+      $('spin').focus();
+      say('Đã bắt đầu ván mới. Lượt của Tổ 1.');
+    }
+    /** @param {'reset' | 'finish'} action */
+    function ask(action) {
+      if (phase === 'spinning' || controls.dialog.open) return;
+      pendingAction = action;
+      const restart = action === 'reset';
+      $('confirm-title').textContent = restart ? 'Chơi lại từ đầu?' : 'Chốt điểm ngay?';
+      $('confirm-text').textContent = restart ? 'Điểm và các lượt đã quay sẽ được đặt lại.' : 'Kết quả sẽ dựa trên điểm hiện tại. Các ô còn lại sẽ không được quay.';
+      $('confirm-action').textContent = restart ? 'Chơi lại' : 'Chốt điểm';
+      controls.dialog.showModal();
+    }
+
+    $('spin').addEventListener('click', spin);
+    $('reveal').addEventListener('click', revealAnswer);
+    $('correct').addEventListener('click', () => grade(1));
+    $('wrong').addEventListener('click', () => grade(0));
+    $('next').addEventListener('click', () => { if (phase === 'bonus') advance(); });
+    $('reset').addEventListener('click', () => ask('reset'));
+    $('finish').addEventListener('click', () => { if (phase === 'ready' && used.size) ask('finish'); });
+    $('cancel').addEventListener('click', () => controls.dialog.close());
+    $('confirm-action').addEventListener('click', () => {
+      const action = pendingAction;
+      pendingAction = '';
+      controls.dialog.close();
+      if (action === 'reset') reset();
+      else if (action === 'finish') finish();
+    });
+    setPhase('ready');
+    updateBoard();
+    $('footer').hidden = false;
+    $('fallback').hidden = true;
+    root.dataset.ready = 'true';
+  })();
+  </script>
+</div>
+</body>
+</html>
